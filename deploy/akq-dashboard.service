@@ -1,0 +1,22 @@
+[Unit]
+Description=AKQ Streamlit dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/akq
+Environment=AKQ_PYTHON=/opt/akq/.venv/bin/python
+Environment=AKQ_WORKDIR=/opt/akq
+Environment=PYTHONPATH=/opt/akq
+ExecStart=/opt/akq/scripts/server_dashboard.sh
+Restart=on-failure
+RestartSec=5
+Nice=5
+StandardOutput=append:/opt/akq/logs/systemd-dashboard.log
+StandardError=append:/opt/akq/logs/systemd-dashboard.log
+
+[Install]
+WantedBy=multi-user.target

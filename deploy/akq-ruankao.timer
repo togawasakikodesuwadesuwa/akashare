@@ -1,0 +1,13 @@
+[Unit]
+Description=AKQ ruankao signup reminder daily 10:00 CST
+Requires=akq-ruankao.service
+
+[Timer]
+# 含周末：报名窗口经常含周六日；服务器时区 Asia/Shanghai
+OnCalendar=*-*-* 10:00:00
+Persistent=true
+AccuracySec=1min
+Unit=akq-ruankao.service
+
+[Install]
+WantedBy=timers.target

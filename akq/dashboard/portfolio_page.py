@@ -6,6 +6,10 @@ from typing import Any, Optional
 import pandas as pd
 import streamlit as st
 
+from akq.notify.move_alerts import (
+    reset_move_alert_state,
+    reset_remote_move_alert_state,
+)
 from akq.portfolio.profile import (
     DEFAULT_STALE_DAYS,
     XINGYE_ID,
@@ -15,6 +19,7 @@ from akq.portfolio.profile import (
     portfolio_age_days,
     portfolio_is_stale,
     recompute_summary,
+    running_on_server,
     save_profile,
     sync_profile_to_server,
 )
@@ -325,7 +330,16 @@ def page_portfolio() -> None:
         },
     )
 
-    sync = st.checkbox("保存后同步到服务器（scp → akq:/opt/akq）", value=True, key="pf_sync")
+    on_server = running_on_server()
+    if on_server:
+        st.info("当前在服务器运行：保存后盘中告警与差额推送会立即读到新持仓，无需再 scp。")
+        sync = False
+    else:
+        sync = st.checkbox(
+            "保存后同步到服务器（scp → akq:/opt/akq）",
+            value=True,
+            key="pf_sync",
+        )
 
     b1, b2, b3 = st.columns(3)
     with b1:
@@ -333,12 +347,19 @@ def page_portfolio() -> None:
             st.session_state.portfolio_draft = recompute_summary(deepcopy(load_profile()))
             st.rerun()
     with b2:
-        save_clicked = st.button("保存到本地", type="primary", key="pf_save")
+        save_label = "保存持仓" if on_server else "保存到本地"
+        save_clicked = st.button(save_label, type="primary", key="pf_save")
     with b3:
-        if st.button("仅同步当前文件到服务器", key="pf_sync_only"):
+        if not on_server and st.button("仅同步当前文件到服务器", key="pf_sync_only"):
             ok, msg = sync_profile_to_server()
             if ok:
                 st.success(msg)
+                reset_move_alert_state()
+                ok2, msg2 = reset_remote_move_alert_state()
+                if ok2:
+                    st.success(msg2)
+                else:
+                    st.error(msg2)
             else:
                 st.error(msg)
 
@@ -356,11 +377,22 @@ def page_portfolio() -> None:
 
             saved = save_profile(new_draft)
             st.session_state.portfolio_draft = deepcopy(saved)
-            st.success(f"已保存本地，updated_at={saved.get('updated_at')}")
-            if sync:
+            where = "服务器" if on_server else "本地"
+            st.success(f"已保存到{where}，updated_at={saved.get('updated_at')}")
+
+            # 保存后重置异动边沿状态，避免「推过一次就一直哑火」
+            reset_move_alert_state()
+            st.info("已重置持仓异动提醒状态（下一轮触及阈值会重新推送）")
+
+            if sync and not on_server:
                 ok, msg = sync_profile_to_server()
                 if ok:
                     st.success(msg)
+                    ok2, msg2 = reset_remote_move_alert_state()
+                    if ok2:
+                        st.success(msg2)
+                    else:
+                        st.error(msg2)
                 else:
                     st.error(msg)
         except Exception as e:

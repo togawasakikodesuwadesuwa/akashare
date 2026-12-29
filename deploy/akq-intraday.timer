@@ -1,0 +1,13 @@
+[Unit]
+Description=AKQ intraday alerts every 15min on trading weekdays
+Requires=akq-intraday.service
+
+[Timer]
+# 交易日每 15 分钟触发；脚本内再判断是否在 9:35-11:30 / 13:00-14:55
+OnCalendar=Mon..Fri *-*-* *:0/15:00
+Persistent=false
+AccuracySec=1min
+Unit=akq-intraday.service
+
+[Install]
+WantedBy=timers.target

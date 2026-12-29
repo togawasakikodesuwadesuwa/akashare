@@ -43,7 +43,8 @@ def _notify_after_signal(
             from akq.notify.daily_summary import build_eod_summary
             from akq.notify.portfolio_delta import build_portfolio_delta
 
-            t, c = build_eod_summary(strategy, date)
+            # dry-run 仍生成观察池文案，但不落盘状态，避免污染粘性
+            t, c = build_eod_summary(strategy, date, persist_watchlist=False)
             log.info("收盘摘要 dry-run：%s\n%s", t, c)
             t2, c2 = build_portfolio_delta(strategy, date)
             log.info("差额 dry-run：%s\n%s", t2, c2)

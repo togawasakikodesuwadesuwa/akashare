@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>崩2 vs 舟 · 7–12月折线</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --card: #1a1d24;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --line: #2a2e37;
+      --bh2: #e8a54b;
+      --ak: #5b9fd6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.5 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 24px 48px;
+    }
+    h1 { font-size: 22px; font-weight: 650; margin: 0 0 6px; }
+    h2 { font-size: 16px; font-weight: 650; margin: 28px 0 8px; }
+    p.sub, .cap { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 16px 0 20px;
+    }
+    .chart {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 8px 8px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); margin: 4px 16px 8px; }
+    .legend i { display: inline-block; width: 12px; height: 3px; border-radius: 1px; margin-right: 6px; vertical-align: middle; }
+    .legend .bh2 { background: var(--bh2); }
+    .legend .ak { background: var(--ak); }
+    .legend b { display: inline-block; width: 10px; height: 12px; margin: 0 6px 0 0; vertical-align: middle; opacity: 0.35; }
+    .legend .band-ak { background: #5b9fd6; }
+    .legend .band-bh2 { background: #e8a54b; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    th { color: var(--muted); font-weight: 500; }
+    td.r, th.r { text-align: right; }
+    .warn { color: var(--bh2); }
+    .info { color: var(--ak); }
+    a { color: #8ab4f8; }
+  </style>
+</head>
+<body>
+  <h1>崩坏学园2 vs 明日方舟 · 7–12 月折线</h1>
+  <p class="sub">日历月对齐：崩2 为 2024 年，舟为 2025 年。上下分面、各自从 0 起，否则崩2 会贴死底轴。色带是联动窗口，不是整月。</p>
+
+  <div class="note">
+    崩2 <strong style="color:#e8a54b">12 月确实是 601 万</strong>，和 10 月碰巧同一个数，不是看串月。
+    来源是另一支视频 <a href="https://www.bilibili.com/video/BV1qFraYtEu9/">BV1qFraYtEu9</a>（2025-01-10）正片大字「12月总流水：601万」，右上还写了「还涨了？」——相对 11 月 578 万回了一点。
+    舟 12 月同系列精确万仍缺，折线在 11 月断开。
+  </div>
+
+  <h2>月流水折线 · 联动窗口</h2>
+  <div class="chart">
+    <svg viewBox="0 0 920 540" width="100%" height="520" role="img" aria-label="7到12月折线，标注联动窗口">
+      <!-- 舟：无忧梦呓 9.4–9.18 -->
+      <rect x="364" y="48" width="64.5" height="202" fill="#5b9fd6" opacity="0.16" />
+      <rect x="364" y="292" width="64.5" height="172" fill="#5b9fd6" opacity="0.16" />
+      <line x1="364" y1="48" x2="364" y2="464" stroke="#5b9fd6" stroke-dasharray="3 4" opacity="0.7" />
+      <line x1="428.5" y1="48" x2="428.5" y2="464" stroke="#5b9fd6" stroke-dasharray="3 4" opacity="0.45" />
+      <!-- 崩2：MyGO 10.23–11.10 -->
+      <rect x="588" y="48" width="80" height="202" fill="#e8a54b" opacity="0.16" />
+      <rect x="588" y="292" width="80" height="172" fill="#e8a54b" opacity="0.16" />
+      <line x1="588" y1="48" x2="588" y2="464" stroke="#e8a54b" stroke-dasharray="3 4" opacity="0.7" />
+      <line x1="668" y1="48" x2="668" y2="464" stroke="#e8a54b" stroke-dasharray="3 4" opacity="0.45" />
+
+      <text x="396" y="38" fill="#5b9fd6" font-size="11" text-anchor="middle">无忧梦呓 9.4–9.18</text>
+      <text x="628" y="38" fill="#e8a54b" font-size="11" text-anchor="middle">MyGO 10.23–11.10</text>
+
+      <!-- 上方面：舟 -->
+      <text x="80" y="42" fill="#5b9fd6" font-size="12">明日方舟 2025</text>
+      <line x1="72" y1="48" x2="900" y2="48" stroke="#2a2e37" stroke-dasharray="3 5" />
+      <line x1="72" y1="98.5" x2="900" y2="98.5" stroke="#2a2e37" stroke-dasharray="3 5" />
+      <line x1="72" y1="149" x2="900" y2="149" stroke="#2a2e37" stroke-dasharray="3 5" />
+      <line x1="72" y1="199.5" x2="900" y2="199.5" stroke="#2a2e37" stroke-dasharray="3 5" />
+      <line x1="72" y1="48" x2="72" y2="250" stroke="#2a2e37" />
+      <line x1="72" y1="250" x2="900" y2="250" stroke="#2a2e37" />
+      <text x="64" y="52" fill="#9aa0a6" font-size="11" text-anchor="end">3.6亿</text>
+      <text x="64" y="102.5" fill="#9aa0a6" font-size="11" text-anchor="end">2.7亿</text>
+      <text x="64" y="153" fill="#9aa0a6" font-size="11" text-anchor="end">1.8亿</text>
+      <text x="64" y="203.5" fill="#9aa0a6" font-size="11" text-anchor="end">0.9亿</text>
+      <text x="64" y="254" fill="#9aa0a6" font-size="11" text-anchor="end">0</text>
+
+      <polyline fill="none" stroke="#5b9fd6" stroke-width="2.4"
+        points="141,215.3 279,164.7 417,157.4 555,198.1 693,59.8" />
+      <circle cx="141" cy="215.3" r="4" fill="#5b9fd6" />
+      <circle cx="279" cy="164.7" r="4" fill="#5b9fd6" />
+      <circle cx="417" cy="157.4" r="6" fill="#111318" stroke="#5b9fd6" stroke-width="2.4" />
+      <circle cx="555" cy="198.1" r="4" fill="#5b9fd6" />
+      <circle cx="693" cy="59.8" r="4" fill="#5b9fd6" />
+      <text x="141" y="231" fill="#5b9fd6" font-size="10" text-anchor="middle">6179</text>
+      <text x="279" y="156" fill="#5b9fd6" font-size="10" text-anchor="middle">1.52亿</text>
+      <text x="417" y="148" fill="#5b9fd6" font-size="10" text-anchor="middle">1.65亿</text>
+      <text x="555" y="190" fill="#5b9fd6" font-size="10" text-anchor="middle">9246</text>
+      <text x="693" y="51" fill="#5b9fd6" font-size="10" text-anchor="middle">3.39亿</text>
+      <text x="831" y="242" fill="#5b9fd6" font-size="10" text-anchor="middle">缺</text>
+
+      <!-- 下方面：崩2 -->
+      <text x="80" y="286" fill="#e8a54b" font-size="12">崩坏学园2 2024</text>
+      <line x1="72" y1="292" x2="900" y2="292" stroke="#2a2e37" stroke-dasharray="3 5" />
+      <line x1="72" y1="335" x2="900" y2="335" stroke="#2a2e37" stroke-dasharray="3 5" />
+      <line x1="72" y1="378" x2="900" y2="378" stroke="#2a2e37" stroke-dasharray="3 5" />
+      <line x1="72" y1="421" x2="900" y2="421" stroke="#2a2e37" stroke-dasharray="3 5" />
+      <line x1="72" y1="292" x2="72" y2="464" stroke="#2a2e37" />
+      <line x1="72" y1="464" x2="900" y2="464" stroke="#2a2e37" />
+      <text x="64" y="296" fill="#9aa0a6" font-size="11" text-anchor="end">1000</text>
+      <text x="64" y="339" fill="#9aa0a6" font-size="11" text-anchor="end">750</text>
+      <text x="64" y="382" fill="#9aa0a6" font-size="11" text-anchor="end">500</text>
+      <text x="64" y="425" fill="#9aa0a6" font-size="11" text-anchor="end">250</text>
+      <text x="64" y="468" fill="#9aa0a6" font-size="11" text-anchor="end">0</text>
+
+      <polyline fill="none" stroke="#e8a54b" stroke-width="2.4"
+        points="141,311.7 279,362.7 417,309.5 555,360.6 693,364.6 831,360.6" />
+      <circle cx="141" cy="311.7" r="4" fill="#e8a54b" />
+      <circle cx="279" cy="362.7" r="4" fill="#e8a54b" />
+      <circle cx="417" cy="309.5" r="4" fill="#e8a54b" />
+      <circle cx="555" cy="360.6" r="6" fill="#111318" stroke="#e8a54b" stroke-width="2.4" />
+      <circle cx="693" cy="364.6" r="6" fill="#111318" stroke="#e8a54b" stroke-width="2.4" />
+      <circle cx="831" cy="360.6" r="4" fill="#e8a54b" />
+      <text x="141" y="303" fill="#e8a54b" font-size="10" text-anchor="middle">886</text>
+      <text x="279" y="378" fill="#e8a54b" font-size="10" text-anchor="middle">589</text>
+      <text x="417" y="301" fill="#e8a54b" font-size="10" text-anchor="middle">898</text>
+      <text x="555" y="352" fill="#e8a54b" font-size="10" text-anchor="middle">601</text>
+      <text x="693" y="380" fill="#e8a54b" font-size="10" text-anchor="middle">578</text>
+      <text x="831" y="352" fill="#e8a54b" font-size="10" text-anchor="middle">601</text>
+
+      <text x="141" y="492" fill="#e8eaed" font-size="13" text-anchor="middle">7月</text>
+      <text x="279" y="492" fill="#e8eaed" font-size="13" text-anchor="middle">8月</text>
+      <text x="417" y="492" fill="#e8eaed" font-size="13" text-anchor="middle">9月</text>
+      <text x="555" y="492" fill="#e8eaed" font-size="13" text-anchor="middle">10月</text>
+      <text x="693" y="492" fill="#e8eaed" font-size="13" text-anchor="middle">11月</text>
+      <text x="831" y="492" fill="#e8eaed" font-size="13" text-anchor="middle">12月</text>
+      <text x="16" y="160" fill="#9aa0a6" font-size="11" transform="rotate(-90 16 160)">万元</text>
+      <text x="16" y="390" fill="#9aa0a6" font-size="11" transform="rotate(-90 16 390)">万元</text>
+    </svg>
+    <div class="legend">
+      <span><i class="ak"></i>明日方舟（2025 国服）</span>
+      <span><i class="bh2"></i>崩坏学园2（2024 全球）</span>
+      <span><b class="band-ak"></b>无忧梦呓窗口</span>
+      <span><b class="band-bh2"></b>MyGO 窗口</span>
+      <span>空心点 = 窗口落在该月</span>
+    </div>
+  </div>
+  <p class="cap">
+    色带按日历日插在月刻度之间：舟几乎吃满 9 月；崩2 从 10 月下旬才开，11 月 10 日结束，所以 10 月点在色带左侧、11 月点在色带里。
+    10 月与 12 月崩2 都是 601，折线上是同一高度。
+  </p>
+
+  <h2>原始数字</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>月</th>
+        <th class="r">崩2 2024</th>
+        <th class="r">相对上月</th>
+        <th class="r">舟 2025</th>
+        <th class="r">相对上月</th>
+        <th>备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>7月</td>
+        <td class="r">886 万</td>
+        <td class="r">—</td>
+        <td class="r">6179 万</td>
+        <td class="r">—</td>
+        <td>两边都相对安静</td>
+      </tr>
+      <tr>
+        <td>8月</td>
+        <td class="r">589 万</td>
+        <td class="r">−34%</td>
+        <td class="r">1.52 亿</td>
+        <td class="r">+146%</td>
+        <td>舟夏活 / 三角洲联动</td>
+      </tr>
+      <tr>
+        <td>9月</td>
+        <td class="r">898 万</td>
+        <td class="r">+52%</td>
+        <td class="r info">1.65 亿</td>
+        <td class="r">+8.6%</td>
+        <td>舟无忧梦呓 9.4–9.18</td>
+      </tr>
+      <tr>
+        <td>10月</td>
+        <td class="r warn">601 万</td>
+        <td class="r">−33%</td>
+        <td class="r">9246 万</td>
+        <td class="r">−44%</td>
+        <td>崩2 MyGO 23 日开池，当月只吃约 8 天</td>
+      </tr>
+      <tr>
+        <td>11月</td>
+        <td class="r warn">578 万</td>
+        <td class="r">−4%</td>
+        <td class="r">3.39 亿</td>
+        <td class="r">+267%</td>
+        <td>MyGO 收到 10 日；舟另有大版本</td>
+      </tr>
+      <tr>
+        <td>12月</td>
+        <td class="r">601 万</td>
+        <td class="r">+4%</td>
+        <td class="r">同系列未找到</td>
+        <td class="r">—</td>
+        <td>崩2 与 10 月同数，正片写「还涨了？」</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="cap">崩2：7 月 BV155pXe9EcT，8 月 BV1ZAtLePEFH，10 月 BV1y1UdY8EMS，11 月 BV1xPqbYWEq7，12 月 BV1qFraYtEu9。舟：7 月 <a href="https://news.17173.com/content/08012025/175708357.shtml">NO84 6179.2万</a>，8 月 <a href="http://news.17173.com/content/09012025/134510987.shtml">NO26 1.52亿</a>，9 月 <a href="https://news.17173.com/content/10022025/140601590.shtml">NO25 1.65亿</a>，10 月 <a href="http://news.17173.com/content/11032025/121020459.shtml">NO40 9246.0万</a>，11 月 <a href="https://news.17173.com/content/12012025/130748261.shtml">NO12 3.39亿</a>。</p>
+</body>
+</html>

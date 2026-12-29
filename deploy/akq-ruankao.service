@@ -1,0 +1,17 @@
+[Unit]
+Description=AKQ ruankao (soft exam) signup WeChat reminder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/opt/akq
+Environment=AKQ_PYTHON=/opt/akq/.venv/bin/python
+Environment=AKQ_WORKDIR=/opt/akq
+ExecStart=/opt/akq/scripts/server_ruankao.sh
+Nice=10
+TimeoutStartSec=120
+StandardOutput=append:/opt/akq/logs/systemd-ruankao.log
+StandardError=append:/opt/akq/logs/systemd-ruankao.log

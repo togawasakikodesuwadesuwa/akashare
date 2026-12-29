@@ -1,0 +1,25 @@
+[Unit]
+Description=AKQ factor batch (precompute feat_factors)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/akq
+Environment=AKQ_PYTHON=/opt/akq/.venv/bin/python
+Environment=AKQ_WORKDIR=/opt/akq
+Environment=AKQ_START=20210104
+Environment=AKQ_END=20260707
+Environment=AKQ_FACTOR_BATCH_SIZE=5
+Environment=AKQ_MAX_BATCHES=9999
+Environment=AKQ_FACTOR_MIN_ROWS=4000
+ExecStart=/opt/akq/scripts/server_factor_batch.sh
+Restart=on-failure
+RestartSec=60
+StandardOutput=append:/opt/akq/logs/systemd-factors.log
+StandardError=append:/opt/akq/logs/systemd-factors.log
+
+[Install]
+WantedBy=multi-user.target

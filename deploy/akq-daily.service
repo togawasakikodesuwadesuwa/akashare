@@ -1,0 +1,20 @@
+[Unit]
+Description=AKQ daily update_data + signal
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/opt/akq
+Environment=AKQ_PYTHON=/opt/akq/.venv/bin/python
+Environment=AKQ_WORKDIR=/opt/akq
+Environment=AKQ_DAILY_STRATEGY=v6
+Environment=AKQ_DAILY_DAYS=30
+ExecStart=/opt/akq/scripts/server_daily.sh
+Nice=10
+# 取数可能较久；超时后由 systemd 记失败，次日 timer 再跑
+TimeoutStartSec=3h
+StandardOutput=append:/opt/akq/logs/systemd-daily.log
+StandardError=append:/opt/akq/logs/systemd-daily.log

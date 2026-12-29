@@ -1,0 +1,13 @@
+[Unit]
+Description=AKQ daily job after A-share close (Mon-Fri 16:30 CST)
+Requires=akq-daily.service
+
+[Timer]
+# 服务器时区为 Asia/Shanghai；收盘 15:00，留余量等 Tushare 落地
+OnCalendar=Mon..Fri *-*-* 16:30:00
+Persistent=true
+RandomizedDelaySec=120
+Unit=akq-daily.service
+
+[Install]
+WantedBy=timers.target

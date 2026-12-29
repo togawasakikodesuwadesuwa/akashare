@@ -12,12 +12,15 @@ from akq.api.services.report_loader import (
     load_latest_data_quality,
 )
 from akq.dashboard.cockpit_page import page_market_cockpit
+from akq.dashboard.daily_page import page_daily
+from akq.dashboard.exam_notebook_page import page_exam_notebook
 from akq.dashboard.portfolio_page import page_portfolio
 from akq.dashboard.school_district_page import page_school_district
 from akq.dashboard.queries import (
     check_db,
     drawdown_series_to_chart_df,
     fetch_latest_signals,
+    fetch_latest_watchlist,
     fetch_timing,
     list_strategy_options,
     nav_series_to_chart_df,
@@ -175,6 +178,41 @@ def page_home() -> None:
             with st.expander(title, expanded=(exp.get("role") == "core")):
                 for line in exp.get("lines", []):
                     st.markdown(line)
+
+    st.divider()
+    st.subheader("观察池 Top10")
+    st.caption("同策略分数延长名单 · 仅关注非买卖建议 · 排除已持有 · 粘性控换手")
+    wl, wl_err = fetch_latest_watchlist(strategy_id)
+    if wl_err and not wl:
+        st.info(wl_err)
+    elif wl:
+        if wl_err:
+            st.caption(wl_err)
+        st.caption(
+            f"日期 {wl.get('trade_date')} · {wl.get('headline') or ''}"
+        )
+        items = wl.get("items") or []
+        if items:
+            table = pd.DataFrame(items)
+            for col in ("symbol", "name", "tag", "status", "score", "rank"):
+                if col not in table.columns:
+                    table[col] = None
+            show = table[["symbol", "name", "tag", "status", "score", "rank"]].copy()
+            show["score"] = show["score"].map(
+                lambda x: f"{float(x):.2f}" if x is not None and pd.notna(x) else "—"
+            )
+            show.columns = ["代码", "名称", "标签", "状态", "得分", "排名"]
+            st.dataframe(show, use_container_width=True, hide_index=True)
+            for it in items:
+                exp = it.get("explanation") or {}
+                title = f"{it.get('name') or it.get('symbol')}（{it.get('symbol')}）· {it.get('tag') or '中性'}"
+                with st.expander(title, expanded=False):
+                    for line in exp.get("lines") or ["暂无因子分解"]:
+                        st.markdown(line)
+        else:
+            st.info("观察池为空")
+    else:
+        st.info("暂无观察池数据")
 
 
 def page_backtest() -> None:
@@ -420,7 +458,17 @@ def main() -> None:
         st.caption("报告可视化仪表盘")
         page = st.radio(
             "导航",
-            ["首页", "数据驾驶舱", "持仓更新", "学区决策", "回测对比", "数据状态", "后台任务"],
+            [
+                "今日待办",
+                "首页",
+                "数据驾驶舱",
+                "持仓更新",
+                "架构师错题本",
+                "学区决策",
+                "回测对比",
+                "数据状态",
+                "后台任务",
+            ],
             label_visibility="collapsed",
         )
         st.divider()
@@ -432,12 +480,16 @@ def main() -> None:
                 st.caption(db_err[:120])
         st.caption("仅本地使用，请勿暴露到公网")
 
-    if page == "首页":
+    if page == "今日待办":
+        page_daily()
+    elif page == "首页":
         page_home()
     elif page == "数据驾驶舱":
         page_market_cockpit()
     elif page == "持仓更新":
         page_portfolio()
+    elif page == "架构师错题本":
+        page_exam_notebook()
     elif page == "学区决策":
         page_school_district()
     elif page == "回测对比":

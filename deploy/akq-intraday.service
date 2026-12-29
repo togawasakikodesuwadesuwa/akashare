@@ -1,0 +1,17 @@
+[Unit]
+Description=AKQ intraday price/move alerts
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/opt/akq
+Environment=AKQ_PYTHON=/opt/akq/.venv/bin/python
+Environment=AKQ_WORKDIR=/opt/akq
+ExecStart=/opt/akq/scripts/server_intraday.sh
+Nice=10
+TimeoutStartSec=120
+StandardOutput=append:/opt/akq/logs/systemd-intraday.log
+StandardError=append:/opt/akq/logs/systemd-intraday.log

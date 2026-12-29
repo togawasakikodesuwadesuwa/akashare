@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import os
 import shutil
 import subprocess
 from copy import deepcopy
@@ -17,6 +18,15 @@ BACKUP_PATH = _PROJECT_ROOT / "data" / "portfolio-profile.bak.json"
 DEFAULT_STALE_DAYS = 3
 REMOTE_PROFILE = "akq:/opt/akq/data/portfolio-profile.json"
 XINGYE_ID = "xingye_brokerage"
+
+
+def running_on_server() -> bool:
+    """是否运行在 /opt/akq 服务器部署环境（保存即写服务器持仓，无需 scp）。"""
+    workdir = (os.environ.get("AKQ_WORKDIR") or "").replace("\\", "/")
+    if workdir.rstrip("/") == "/opt/akq":
+        return True
+    root = str(_PROJECT_ROOT.resolve()).replace("\\", "/")
+    return root.rstrip("/") == "/opt/akq"
 
 
 def load_profile(path: Optional[Path] = None) -> dict[str, Any]:
@@ -80,6 +90,21 @@ def xingye_tradable_holdings(
             row = dict(h)
             row["symbol"] = str(sym).zfill(6)
             out.append(row)
+    return out
+
+
+def all_held_symbols(profile: Optional[dict[str, Any]] = None) -> set[str]:
+    """全部账户中带 6 位代码的持仓（观察池排除用）。"""
+    data = profile if profile is not None else load_profile()
+    out: set[str] = set()
+    for acc in data.get("accounts") or []:
+        for h in acc.get("holdings") or []:
+            sym = h.get("symbol")
+            if not sym:
+                continue
+            s = str(sym).strip()
+            if s.isdigit():
+                out.add(s.zfill(6))
     return out
 
 

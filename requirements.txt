@@ -1,0 +1,14 @@
+tushare
+pandas
+numpy
+python-dotenv
+typer
+rich
+sqlalchemy
+pymysql
+tenacity
+pyarrow
+streamlit
+fastapi
+uvicorn
+paramiko
