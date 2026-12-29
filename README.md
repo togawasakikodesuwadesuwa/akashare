@@ -1,4 +1,4 @@
-# AkShare A股量化系统（MVP）
+﻿# AkShare A股量化系统（MVP）
 
 面向上班族的日频量化交易MVP：**Tushare Pro** 拉取全A数据入 MySQL → 生成择时+选股信号 → 回测与回撤控制 → 每天收盘后自动产出执行清单。
 
@@ -10,7 +10,7 @@
 | **本机** | 改代码、Streamlit 查看、SSH 看进度、拉取报告 |
 | **服务器仪表盘** | 持仓更新与信号查看（见下） |
 
-本机 SSH 别名（密钥 `~/.ssh/id_akq`）：
+本机 SSH 别名（把 HostName 换成你的服务器地址）：
 
 ```
 Host akq
@@ -33,7 +33,7 @@ python -m jobs.dashboard                      # 本机仪表盘
 ```
 
 **实时辅助交易（双轨推送 + 持仓页）**：见 [`docs/assist-trading.md`](docs/assist-trading.md)。  
-服务器仪表盘：http://YOUR_SERVER_HOST:8112/akq/ （账号见服务器 `redacted`）。
+服务器仪表盘：http://YOUR_SERVER_HOST:8112/akq/ 。
 
 部署后服务器会启用 `akq-daily.timer`：**每个交易日（周一至周五）16:30** 自动跑 `update_data` + `v6` 信号；非交易日只更新数据、跳过信号。另有 `akq-intraday.timer`（盘中告警）、`akq-ruankao.timer`（每天 10:00 软考报名微信提醒）与 `akq-dashboard.service`。日志：`/opt/akq/logs/daily.log`。
 

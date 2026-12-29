@@ -1,4 +1,4 @@
-# 实时辅助交易（双轨）与仪表盘
+﻿# 实时辅助交易（双轨）与仪表盘
 
 > 更新：2026-08-09  
 > 定位：手工执行 + 计划再平衡；**不自动下单**。推送走 PushPlus → 微信。
@@ -43,9 +43,9 @@
 
 | 项 | 值 |
 |----|-----|
-| SSH | `ssh akq` → `root@YOUR_SERVER_HOST`，目录 `/opt/akq` |
+| SSH | `ssh akq`（先配置 `~/.ssh/config`，HostName 填你的服务器地址） |
 | 仪表盘（推荐） | **http://YOUR_SERVER_HOST:8112/akq/** |
-| 认证 | Basic Auth；账号密码见服务器 `redacted` |
+| 认证 | Basic Auth；账号密码由服务器 `.secrets` 目录提供（勿入库） |
 | 备用隧道 | `ssh -L 8501:127.0.0.1:8501 akq` → http://127.0.0.1:8501/akq/ |
 | 本机仪表盘 | `python -m jobs.dashboard` → http://127.0.0.1:8501（无 `/akq` 前缀） |
 
