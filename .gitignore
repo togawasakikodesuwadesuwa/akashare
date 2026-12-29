@@ -11,9 +11,9 @@ env/
 .env.*
 !.env.example
 
-data/
-reports/
-logs/
+/data/
+/reports/
+/logs/
 
 *.sqlite
 *.db
